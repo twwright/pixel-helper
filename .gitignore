@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+DEPLOYMENT.md
+IMPLEMENTATION_SUMMARY.md
+QUICKSTART.md

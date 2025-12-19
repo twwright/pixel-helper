@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - Broken Pixel</title>
+    
+    <!-- Broken Pixel - Missing Pixel ID -->
+    <script>
+        saq('ts'); // Missing pixel ID - should trigger error
+    </script>
+    
+    <!-- Broken Pixel - saq not defined yet -->
+    <script>
+        // Calling saq before it's loaded
+        saq('conv', 'BROKEN123', {
+            conversionValue: 'invalid' // Should be a number
+        });
+    </script>
+</head>
+<body>
+    <h1>StackAdapt Pixel Test Page - Broken Implementation</h1>
+    <p>This page contains intentionally broken pixel implementations for testing error detection.</p>
+    
+    <div>
+        <h2>Test Details - Expected Issues</h2>
+        <ul>
+            <li>Missing pixel ID in first call</li>
+            <li>saq function called before being loaded</li>
+            <li>Invalid conversion value type</li>
+            <li>No proper pixel initialization</li>
+        </ul>
+    </div>
+    
+    <!-- Pixel initialization should be here but is missing -->
+</body>
+</html>
+

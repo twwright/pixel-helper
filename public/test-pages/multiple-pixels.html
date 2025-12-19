@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - Multiple Pixels</title>
+    
+    <!-- Universal Pixel -->
+    <script>
+        !function(){
+            var t=window.saq=window.saq||[];
+            if(t.invoked)return;
+            t.invoked=!0,t.methods=["init","page","track","identify","trackConversion"],t.factory=function(e){
+                return function(){var n=Array.prototype.slice.call(arguments);return n.unshift(e),t.push(n),t}
+            };
+            for(var e=0;e<t.methods.length;e++){var n=t.methods[e];t[n]=t.factory(n)}
+            t.init=function(e){
+                var n=document.createElement("script");
+                n.type="text/javascript",n.async=!0,n.src="https://tags.srv.stackadapt.com/events.js";
+                var a=document.getElementsByTagName("script")[0];
+                a.parentNode.insertBefore(n,a)
+            }
+        }();
+        
+        saq('ts', 'MULTI123456');
+    </script>
+</head>
+<body>
+    <h1>StackAdapt Pixel Test Page - Multiple Pixels</h1>
+    <p>This page contains multiple StackAdapt pixels of different types.</p>
+    
+    <div>
+        <h2>Test Details</h2>
+        <ul>
+            <li>Universal Pixel ID: MULTI123456</li>
+            <li>Conversion Pixel ID: CONV789012</li>
+            <li>DRT Pixel ID: DRT345678</li>
+        </ul>
+    </div>
+    
+    <!-- Conversion Pixel (to be fired on purchase) -->
+    <script>
+        // Simulating conversion event
+        setTimeout(function() {
+            if (window.saq) {
+                saq('conv', 'CONV789012', {
+                    conversionValue: 99.99,
+                    currency: 'USD',
+                    orderId: 'ORDER12345'
+                });
+            }
+        }, 1000);
+    </script>
+    
+    <!-- Dynamic Retargeting Pixel -->
+    <script>
+        setTimeout(function() {
+            if (window.saq) {
+                saq('drt', 'DRT345678', {
+                    products: [
+                        { id: 'PROD001', price: 49.99, category: 'Electronics' },
+                        { id: 'PROD002', price: 29.99, category: 'Accessories' }
+                    ]
+                });
+            }
+        }, 1500);
+    </script>
+</body>
+</html>
+

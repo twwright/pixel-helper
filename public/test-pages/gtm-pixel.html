@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - GTM Implementation</title>
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TEST123');</script>
+    <!-- End Google Tag Manager -->
+    
+    <script>
+        // Simulate StackAdapt pixel in GTM dataLayer
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            'event': 'stackadapt_pixel',
+            'pixel_id': 'GTM789012',
+            'pixel_type': 'universal'
+        });
+    </script>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TEST123"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <h1>StackAdapt Pixel Test Page - GTM</h1>
+    <p>This page contains a StackAdapt pixel implemented through Google Tag Manager.</p>
+    
+    <div>
+        <h2>Test Details</h2>
+        <ul>
+            <li>Pixel Type: Universal</li>
+            <li>Pixel ID: GTM789012</li>
+            <li>Implementation: Google Tag Manager</li>
+            <li>Container ID: GTM-TEST123</li>
+        </ul>
+    </div>
+</body>
+</html>
+
