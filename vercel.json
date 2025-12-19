@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "src/app/api/analyze/route.ts": {
+      "memory": 3008,
+      "maxDuration": 30
+    }
+  },
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
+

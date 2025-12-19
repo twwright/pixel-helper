@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   },
   // Configure for Puppeteer in serverless environment
   serverExternalPackages: ['puppeteer-core', '@sparticuz/chromium'],
+  // Optimize for serverless
+  outputFileTracingIncludes: {
+    '/api/analyze': ['./node_modules/@sparticuz/chromium/**/*'],
+  },
   // Empty turbopack config to silence the warning
   turbopack: {},
 };

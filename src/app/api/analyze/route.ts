@@ -83,11 +83,19 @@ export async function POST(request: NextRequest) {
     try {
       await scanner.initialize();
     } catch (error) {
+      console.error('Browser initialization failed:', {
+        error: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined,
+        env: process.env.NODE_ENV,
+        platform: process.platform,
+        arch: process.arch,
+      });
+      
       return NextResponse.json(
         {
           success: false,
           error: 'Failed to initialize browser',
-          errorType: 'unknown',
+          errorType: 'browser_init',
           details: error instanceof Error ? error.message : 'Unknown error',
         },
         { status: 500, headers }

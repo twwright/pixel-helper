@@ -20,16 +20,33 @@ export class PuppeteerScanner {
 
   async initialize(): Promise<void> {
     try {
+      // Configure Chromium for serverless environment
+      if (!isDev) {
+        // Set font config path for serverless
+        chromium.setHeadlessMode = true;
+        chromium.setGraphicsMode = false;
+      }
+
       // Launch browser with appropriate configuration for serverless
       this.browser = await puppeteer.launch({
         args: isDev 
           ? ['--no-sandbox', '--disable-setuid-sandbox']
-          : [...chromium.args, '--no-sandbox', '--disable-setuid-sandbox'],
-        defaultViewport: { width: 1920, height: 1080 },
+          : [
+              ...chromium.args,
+              '--no-sandbox',
+              '--disable-setuid-sandbox',
+              '--disable-dev-shm-usage',
+              '--disable-gpu',
+              '--single-process',
+              '--no-zygote',
+              '--disable-web-security',
+            ],
+        defaultViewport: chromium.defaultViewport,
         executablePath: isDev 
           ? process.env.PUPPETEER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-          : await chromium.executablePath(),
-        headless: true,
+          : await chromium.executablePath('/tmp'),
+        headless: chromium.headless,
+        ignoreHTTPSErrors: true,
       });
 
       this.page = await this.browser.newPage();
@@ -41,6 +58,7 @@ export class PuppeteerScanner {
       this.setupConsoleMonitoring();
       
     } catch (error) {
+      console.error('Browser initialization error:', error);
       throw new Error(`Failed to initialize browser: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   }
